@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personalized Learning Path Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <span class="logo-icon">🎯</span>
+                <span class="logo-text">LearnPath AI</span>
+            </div>
+            <p class="tagline">Your personalized roadmap to success</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+
+            <!-- Form Section -->
+            <section class="form-section" id="formSection">
+                <div class="form-card">
+                    <h2 class="form-title">Generate Your Learning Path</h2>
+                    <p class="form-subtitle">Fill in your details and we'll create a customized roadmap just for you</p>
+
+                    <form id="learningForm">
+
+                        <!-- Name -->
+                        <div class="form-group">
+                            <label for="name">👤 Your Name</label>
+                            <input type="text" id="name" placeholder="Enter your name" required>
+                        </div>
+
+                        <!-- Goal -->
+                        <div class="form-group">
+                            <label for="goal">🎯 Career Goal / What do you want to learn?</label>
+                            <input type="text" id="goal" placeholder="e.g. Web Developer, Data Scientist, Python Backend, ML Engineer..." required>
+                        </div>
+
+                        <!-- Experience -->
+                        <div class="form-group">
+                            <label for="experience">📊 Current Experience Level</label>
+                            <select id="experience">
+                                <option value="no_experience">No Experience (Complete Beginner)</option>
+                                <option value="beginner">Beginner (Some basic knowledge)</option>
+                                <option value="intermediate">Intermediate (Working knowledge)</option>
+                                <option value="advanced">Advanced (Professional experience)</option>
+                            </select>
+                        </div>
+
+                        <!-- Current Skills -->
+                        <div class="form-group">
+                            <label>💡 Current Skills (Select all that apply)</label>
+                            <div class="skills-grid">
+                                <label class="skill-checkbox">
+                                    <input type="checkbox" value="Python"> <span>Python</span>
+                                </label>
+                                <label class="skill-checkbox">
+                                    <input type="checkbox" value="JavaScript"> <span>JavaScript</span>
+                                </label>
+                                <label class="skill-checkbox">
+                                    <input type="checkbox" value="HTML/CSS"> <span>HTML/CSS</span>
+                                </label>
+                                <label class="skill-checkbox">
+                                    <input type="checkbox" value="Java"> <span>Java</span>
+                                </label>
+                                <label class="skill-checkbox">
+                                    <input type="checkbox" value="SQL"> <span>SQL</span>
+                                </label>
+                                <label class="skill-checkbox">
+                                    <input type="checkbox" value="React"> <span>React</span>
+                                </label>
+                                <label class="skill-checkbox">
+                                    <input type="checkbox" value="Git"> <span>Git</span>
+                                </label>
+                                <label class="skill-checkbox">
+                                    <input type="checkbox" value="Linux"> <span>Linux</span>
+                                </label>
+                                <label class="skill-checkbox">
+                                    <input type="checkbox" value="Data Analysis"> <span>Data Analysis</span>
+                                </label>
+                                <label class="skill-checkbox">
+                                    <input type="checkbox" value="Machine Learning"> <span>Machine Learning</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Hours per day -->
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="hours">⏰ Hours Available Per Day</label>
+                                <select id="hours">
+                                    <option value="1">1 hour/day</option>
+                                    <option value="2" selected>2 hours/day</option>
+                                    <option value="3">3 hours/day</option>
+                                    <option value="4">4 hours/day</option>
+                                    <option value="6">6 hours/day</option>
+                                    <option value="8">8 hours/day (Full time)</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="timeline">📅 Target Timeline</label>
+                                <select id="timeline">
+                                    <option value="1 month">1 Month</option>
+                                    <option value="3 months" selected>3 Months</option>
+                                    <option value="6 months">6 Months</option>
+                                    <option value="1 year">1 Year</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Learning Style -->
+                        <div class="form-group">
+                            <label>🧠 Preferred Learning Style</label>
+                            <div class="style-options">
+                                <label class="style-option">
+                                    <input type="radio" name="style" value="visual" checked>
+                                    <div class="style-card">
+                                        <span class="style-icon">🎥</span>
+                                        <span>Videos & Visual</span>
+                                    </div>
+                                </label>
+                                <label class="style-option">
+                                    <input type="radio" name="style" value="reading">
+                                    <div class="style-card">
+                                        <span class="style-icon">📚</span>
+                                        <span>Books & Reading</span>
+                                    </div>
+                                </label>
+                                <label class="style-option">
+                                    <input type="radio" name="style" value="hands-on">
+                                    <div class="style-card">
+                                        <span class="style-icon">💻</span>
+                                        <span>Hands-on Projects</span>
+                                    </div>
+                                </label>
+                                <label class="style-option">
+                                    <input type="radio" name="style" value="structured">
+                                    <div class="style-card">
+                                        <span class="style-icon">📋</span>
+                                        <span>Structured Courses</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-generate">
+                            <span id="btnText">🚀 Generate My Learning Path</span>
+                            <span id="btnLoading" class="hidden">⏳ Generating...</span>
+                        </button>
+
+                    </form>
+                </div>
+            </section>
+
+            <!-- Result Section -->
+            <section class="result-section hidden" id="resultSection">
+
+                <!-- Summary Card -->
+                <div class="summary-card" id="summaryCard">
+                    <div class="summary-header">
+                        <div class="user-avatar" id="userAvatar"></div>
+                        <div class="summary-info">
+                            <h2 id="userName"></h2>
+                            <p id="userGoal"></p>
+                        </div>
+                    </div>
+                    <div class="summary-stats">
+                        <div class="stat">
+                            <span class="stat-icon">⏱️</span>
+                            <span class="stat-label">Daily Commitment</span>
+                            <span class="stat-value" id="dailyCommit"></span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-icon">📅</span>
+                            <span class="stat-label">Target Timeline</span>
+                            <span class="stat-value" id="targetTimeline"></span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-icon">📈</span>
+                            <span class="stat-label">Total Phases</span>
+                            <span class="stat-value">4 Phases</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phases -->
+                <h3 class="phases-title">📍 Your Learning Roadmap</h3>
+                <div class="phases-container" id="phasesContainer"></div>
+
+                <!-- Tips -->
+                <div class="tips-card">
+                    <h3>💡 Pro Tips for Success</h3>
+                    <ul class="tips-list" id="tipsList"></ul>
+                </div>
+
+                <!-- Buttons -->
+                <div class="result-actions">
+                    <button class="btn-secondary" onclick="resetForm()">🔄 Generate New Path</button>
+                    <button class="btn-primary" onclick="window.print()">🖨️ Print / Save as PDF</button>
+                </div>
+
+            </section>
+
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>Built with Python & Flask &nbsp;|&nbsp; Personalized Learning Path Generator</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
